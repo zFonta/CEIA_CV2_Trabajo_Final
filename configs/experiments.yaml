@@ -1,0 +1,101 @@
+# =============================================================================
+# Configuración experimental unificada — YOLOv11 en Counter-Strike (CEIA-FIUBA)
+# =============================================================================
+
+project:
+  seed: 42
+  imgsz: 640
+  epochs: 200
+  patience: 15
+  batch_train: 16
+  batch_eval: 1
+  conf_operativo: 0.49
+  iou_nms: 0.70
+
+dataset:
+  roboflow_workspace: "counter-strike-uovxc"
+  roboflow_project: "counter-strike-h9y80"
+  roboflow_version: 1
+  roboflow_format: "yolov11"
+  public_url: "https://universe.roboflow.com/counter-strike-uovxc/counter-strike-h9y80"
+  class_names:
+    0: "CT"
+    1: "T"
+
+stage1_scales:
+  - id: "yolo11n"
+    label: "YOLOv11n"
+    weights: "yolo11n.pt"
+    pretrained: true
+  - id: "yolo11s"
+    label: "YOLOv11s"
+    weights: "yolo11s.pt"
+    pretrained: true
+  - id: "yolo11m"
+    label: "YOLOv11m"
+    weights: "yolo11m.pt"
+    pretrained: true
+  - id: "yolo11l"
+    label: "YOLOv11l"
+    weights: "yolo11l.pt"
+    pretrained: true
+  - id: "yolo11x"
+    label: "YOLOv11x"
+    weights: "yolo11x.pt"
+    pretrained: true
+
+stage2_initialization:
+  - id: "yolo11s"
+    label: "YOLOv11s"
+    display_name: "YOLOv11s — Fine-Tuning (COCO)"
+    weights: "yolo11s.pt"
+    pretrained: true
+  - id: "yolo11s_random_init"
+    label: "YOLOv11s (Random Initialization)"
+    display_name: "YOLOv11s — Random Initialization"
+    weights: "yolo11s.yaml"
+    pretrained: false
+
+stage3_augmentations:
+  base_model: "yolo11s.pt"
+  strategies:
+    aug_escala:
+      label: "YOLOv11s + Escala/FOV"
+      params:
+        scale: 0.75
+        translate: 0.20
+    aug_geometria:
+      label: "YOLOv11s + Geometría FPS"
+      params:
+        degrees: 4.0
+        shear: 2.0
+        perspective: 0.0003
+    aug_cutmix:
+      label: "YOLOv11s + CutMix (Oclusión)"
+      params:
+        cutmix: 0.20
+    aug_mixup:
+      label: "YOLOv11s + MixUp (Humo/Flash)"
+      params:
+        mixup: 0.15
+    aug_fotometria:
+      label: "YOLOv11s + Fotometría CS"
+      params:
+        hsv_h: 0.008
+        hsv_s: 0.65
+        hsv_v: 0.55
+        bgr: 0.0
+    aug_close_mosaic:
+      label: "YOLOv11s + CloseMosaic(20)"
+      params:
+        close_mosaic: 20
+    aug_combinado:
+      label: "YOLOv11s + Combinado"
+      params:
+        scale: 0.75
+        translate: 0.20
+        mixup: 0.15
+        hsv_h: 0.008
+        hsv_s: 0.65
+        hsv_v: 0.55
+        bgr: 0.0
