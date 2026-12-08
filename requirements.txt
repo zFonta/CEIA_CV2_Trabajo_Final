@@ -1,0 +1,15 @@
+# Dependencias principales — Visión por Computadora II (CEIA - FIUBA)
+# Compatible con Python >= 3.10 en Windows, Linux, macOS y Google Colab.
+# Nota: En una PC local con GPU NVIDIA, si aún no tiene PyTorch con soporte CUDA,
+# instálelo primero desde https://pytorch.org/get-started/locally/ antes de este archivo.
+
+torch>=2.1.0
+torchvision>=0.16.0
+ultralytics>=8.3.0
+roboflow>=1.1.40
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+opencv-python>=4.8.0
+PyYAML>=6.0.0
+Pillow>=10.0.0
